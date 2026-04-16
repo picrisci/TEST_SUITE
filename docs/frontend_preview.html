@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anteprima UI - Piattaforma Rischi</title>
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-light: #e7f1ff;
+      --gray-100: #f8f9fa;
+      --gray-200: #e9ecef;
+      --gray-700: #495057;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--gray-100);
+      color: #212529;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+    h1, h2, h3, h4, h5 { margin: 0; }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .nav .btn {
+      border-radius: 999px;
+    }
+    .btn {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.1s ease-in-out;
+    }
+    .btn:hover { background: var(--primary-light); }
+    .btn.active { background: var(--primary); color: #fff; }
+    .btn-secondary { border-color: var(--gray-200); color: #212529; background: var(--gray-200); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      margin-bottom: 14px;
+    }
+    .card h4 { margin-bottom: 12px; }
+    .muted { color: var(--gray-700); font-size: 14px; }
+    .form-row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    label { font-weight: 600; font-size: 14px; }
+    input, select, textarea { padding: 8px 10px; border-radius: 6px; border: 1px solid #ced4da; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px; border: 1px solid #dee2e6; text-align: left; font-size: 14px; }
+    th { background: var(--gray-100); }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge-success { background: #d1e7dd; color: #0f5132; }
+    .badge-warning { background: #fff3cd; color: #664d03; }
+    .badge-danger { background: #f8d7da; color: #842029; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .section-title { margin: 22px 0 12px; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h2>Piattaforma Rischi ISO 27001 / NIST CSF</h2>
+        <p class="muted">Anteprima grafica dei componenti Angular con stile Bootstrap.</p>
+      </div>
+      <ul class="nav">
+        <li><button class="btn active">Overview</button></li>
+        <li><button class="btn">Criteri</button></li>
+        <li><button class="btn">Progetti</button></li>
+        <li><button class="btn">Asset</button></li>
+        <li><button class="btn">Cataloghi</button></li>
+        <li><button class="btn">Rischi</button></li>
+        <li><button class="btn">Trattamento</button></li>
+        <li><button class="btn">SoA</button></li>
+        <li><button class="btn">Report</button></li>
+      </ul>
+    </div>
+
+    <section class="card">
+      <h4>Overview</h4>
+      <div class="grid">
+        <div>
+          <p class="muted">Stato API</p>
+          <span class="badge badge-success">online</span>
+        </div>
+        <div>
+          <p class="muted">Ultimo aggiornamento</p>
+          <strong>Versione criteri 2024-Q2</strong>
+        </div>
+        <div>
+          <p class="muted">Progetti attivi</p>
+          <strong>5 assessment in corso</strong>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="section-title">Criteri e Matrice</h3>
+    <section class="card stack">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome set criteri</label>
+          <input value="Corporate Standard 2024" />
+        </div>
+        <div class="form-group">
+          <label>Soglia rischio accettabile</label>
+          <input value="15" type="number" />
+        </div>
+        <div class="form-group">
+          <label>Descrizione</label>
+          <input value="Baseline aziendale ISO 27001" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <h5>Scala probabilità</h5>
+          <table>
+            <thead><tr><th>Valore</th><th>Etichetta</th><th>Descrizione</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Basso</td><td>Evento raro</td></tr>
+              <tr><td>3</td><td>Medio</td><td>Possibile annuale</td></tr>
+              <tr><td>5</td><td>Alto</td><td>Atteso ogni trimestre</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h5>Scala impatto</h5>
+          <table>
+            <thead><tr><th>Valore</th><th>Etichetta</th><th>Descrizione</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Limitato</td><td>Interruzione minima</td></tr>
+              <tr><td>3</td><td>Significativo</td><td>Servizio degradato</td></tr>
+              <tr><td>5</td><td>Critico</td><td>Fermo prolungato</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h5>Matrice rischio (estratto)</h5>
+        <table>
+          <thead><tr><th>Probabilità</th><th>Impatto</th><th>Punteggio</th><th>Livello</th></tr></thead>
+          <tbody>
+            <tr><td>Alto</td><td>Critico</td><td>25</td><td><span class="badge badge-danger">Alto</span></td></tr>
+            <tr><td>Medio</td><td>Significativo</td><td>9</td><td><span class="badge badge-warning">Medio</span></td></tr>
+            <tr><td>Basso</td><td>Limitato</td><td>1</td><td><span class="badge badge-success">Basso</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <h3 class="section-title">Progetti e Asset</h3>
+    <section class="card stack">
+      <div class="form-row">
+        <div class="form-group"><label>Nome progetto</label><input value="Migrazione Cloud ERP" /></div>
+        <div class="form-group"><label>Data inizio</label><input type="date" value="2024-05-02" /></div>
+        <div class="form-group"><label>Criteri</label><input value="Corporate Standard 2024" /></div>
+      </div>
+      <h5 class="mt-2">Asset</h5>
+      <table>
+        <thead><tr><th>Nome</th><th>Tipo</th><th>Criticità</th><th>CIA</th></tr></thead>
+        <tbody>
+          <tr><td>Database clienti</td><td>Dati</td><td><span class="badge badge-danger">Alta</span></td><td>C:5 I:5 D:3</td></tr>
+          <tr><td>Server ERP</td><td>Hardware</td><td><span class="badge badge-warning">Media</span></td><td>C:3 I:4 D:4</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <h3 class="section-title">Cataloghi</h3>
+    <section class="card grid">
+      <div>
+        <h5>Minacce</h5>
+        <table>
+          <thead><tr><th>Nome</th><th>Categoria</th></tr></thead>
+          <tbody>
+            <tr><td>Phishing mirato</td><td>Social</td></tr>
+            <tr><td>Ransomware</td><td>Malware</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h5>Vulnerabilità</h5>
+        <table>
+          <thead><tr><th>Nome</th><th>Categoria</th></tr></thead>
+          <tbody>
+            <tr><td>Patch mancanti</td><td>Sistema</td></tr>
+            <tr><td>Gestione password debole</td><td>Processo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h5>Controlli</h5>
+        <table>
+          <thead><tr><th>Codice</th><th>Standard</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td>A.5.30</td><td>ISO 27001</td><td>Gestione identità</td></tr>
+            <tr><td>PR.AC-3</td><td>NIST CSF</td><td>Gestione privilegi</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <h3 class="section-title">Scenari di rischio</h3>
+    <section class="card stack">
+      <div class="form-row">
+        <div class="form-group"><label>Progetto</label><input value="Migrazione Cloud ERP" /></div>
+        <div class="form-group"><label>Asset</label><input value="Database clienti" /></div>
+        <div class="form-group"><label>Minaccia</label><input value="Ransomware" /></div>
+        <div class="form-group"><label>Vulnerabilità</label><input value="Patch mancanti" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Probabilità inerente</label><input value="Alto (5)" /></div>
+        <div class="form-group"><label>Impatto inerente</label><input value="Critico (5)" /></div>
+        <div class="form-group"><label>Punteggio</label><input value="25" /></div>
+        <div class="form-group"><label>Livello</label><input value="Alto" /></div>
+      </div>
+      <table>
+        <thead><tr><th>Scenario</th><th>Asset</th><th>Minaccia</th><th>Vulnerabilità</th><th>Livello inerente</th></tr></thead>
+        <tbody>
+          <tr><td>Ransomware su DB clienti</td><td>Database clienti</td><td>Ransomware</td><td>Patch mancanti</td><td><span class="badge badge-danger">Alto</span></td></tr>
+          <tr><td>Frode BEC</td><td>Posta</td><td>Phishing mirato</td><td>Formazione insufficiente</td><td><span class="badge badge-warning">Medio</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <h3 class="section-title">Trattamento</h3>
+    <section class="card stack">
+      <div class="grid">
+        <div>
+          <h5>Assegnazione controlli</h5>
+          <table>
+            <thead><tr><th>Controllo</th><th>Stato</th><th>Efficacia attesa</th></tr></thead>
+            <tbody>
+              <tr><td>A.5.30 - MFA</td><td>Implementato</td><td>0.7</td></tr>
+              <tr><td>PR.AC-3 - Privilegi</td><td>In corso</td><td>0.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h5>Piano di trattamento</h5>
+          <div class="form-row">
+            <div class="form-group"><label>Strategia</label><input value="MITIGATE" /></div>
+            <div class="form-group"><label>Responsabile</label><input value="Risk Owner - IT" /></div>
+            <div class="form-group"><label>Scadenza</label><input type="date" value="2024-08-31" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Prob. residua</label><input value="Medio (3)" /></div>
+            <div class="form-group"><label>Impatto residuo</label><input value="Significativo (3)" /></div>
+            <div class="form-group"><label>Livello residuo</label><input value="Medio" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="section-title">SoA</h3>
+    <section class="card">
+      <table>
+        <thead><tr><th>Controllo</th><th>Applicabile</th><th>Motivazione</th><th>Stato</th></tr></thead>
+        <tbody>
+          <tr><td>A.5.30</td><td>Sì</td><td>Richiesto da policy IAM</td><td>Implementato</td></tr>
+          <tr><td>PR.PT-1</td><td>No</td><td>Non pertinente per l'ambito</td><td>N/A</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <h3 class="section-title">Report</h3>
+    <section class="card stack">
+      <div class="form-row">
+        <div class="form-group"><label>Progetto</label><input value="Migrazione Cloud ERP" /></div>
+        <div class="form-group"><label>Tipo report</label><input value="Completo" /></div>
+        <div class="form-group"><label>Stato</label><input value="Completato" /></div>
+      </div>
+      <table>
+        <thead><tr><th>Job</th><th>Avvio</th><th>Fine</th><th>File</th><th>Stato</th></tr></thead>
+        <tbody>
+          <tr><td>#42</td><td>2024-06-12 10:00</td><td>2024-06-12 10:02</td><td>assessment_erpa.pdf</td><td><span class="badge badge-success">Pronto</span></td></tr>
+          <tr><td>#43</td><td>2024-06-13 09:30</td><td>-</td><td>soa_q2.pdf</td><td><span class="badge badge-warning">In coda</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

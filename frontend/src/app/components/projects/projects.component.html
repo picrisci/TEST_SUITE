@@ -1,0 +1,60 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Progetti di valutazione</h5>
+    <form [formGroup]="projectForm" (ngSubmit)="createProject()" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Nome</label>
+        <input class="form-control" formControlName="nome" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Criteri di rischio</label>
+        <select class="form-select" formControlName="criteria_set_id">
+          <option *ngFor="let c of criteriaSets" [value]="c.id">{{ c.nome }}</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Data inizio</label>
+        <input class="form-control" type="date" formControlName="data_inizio" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Data fine</label>
+        <input class="form-control" type="date" formControlName="data_fine" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Stato</label>
+        <input class="form-control" formControlName="stato" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Descrizione</label>
+        <textarea class="form-control" formControlName="descrizione"></textarea>
+      </div>
+      <div class="col-12 text-end">
+        <button class="btn btn-primary" type="submit" [disabled]="projectForm.invalid">Crea progetto</button>
+      </div>
+    </form>
+
+    <div *ngIf="lastError" class="alert alert-danger mt-3">{{ lastError }}</div>
+    <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+
+    <div class="table-responsive mt-3">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Criteri</th>
+            <th>Stato</th>
+            <th>Periodo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of projects">
+            <td>{{ p.nome }}</td>
+            <td>{{ p.criteria_set_id }}</td>
+            <td>{{ p.stato || 'n/d' }}</td>
+            <td>{{ p.data_inizio || '-' }} / {{ p.data_fine || '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

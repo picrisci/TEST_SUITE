@@ -1,0 +1,80 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Asset e profilo CIA</h5>
+    <form [formGroup]="assetForm" (ngSubmit)="createAsset()" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Progetto</label>
+        <select class="form-select" formControlName="project_id">
+          <option *ngFor="let p of projects" [value]="p.id">{{ p.nome }}</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Nome</label>
+        <input class="form-control" formControlName="nome" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Tipo</label>
+        <select class="form-select" formControlName="tipo">
+          <option>Dati</option>
+          <option>Software</option>
+          <option>Hardware</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Descrizione</label>
+        <textarea class="form-control" formControlName="descrizione"></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Proprietario</label>
+        <input class="form-control" formControlName="proprietario" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Criticità</label>
+        <input class="form-control" formControlName="criticita" />
+      </div>
+      <div class="col-md-8" formGroupName="cia_profile">
+        <div class="row g-2">
+          <div class="col-4">
+            <label class="form-label">Confidentiality</label>
+            <input class="form-control" formControlName="livello_C" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Integrity</label>
+            <input class="form-control" formControlName="livello_I" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Availability</label>
+            <input class="form-control" formControlName="livello_D" />
+          </div>
+        </div>
+      </div>
+      <div class="col-12 text-end">
+        <button class="btn btn-primary" type="submit" [disabled]="assetForm.invalid">Registra asset</button>
+      </div>
+    </form>
+
+    <div *ngIf="lastError" class="alert alert-danger mt-3">{{ lastError }}</div>
+    <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+
+    <div class="table-responsive mt-3">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Progetto</th>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Criticità</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of assets">
+            <td>{{ a.project_id }}</td>
+            <td>{{ a.nome }}</td>
+            <td>{{ a.tipo }}</td>
+            <td>{{ a.criticita || '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

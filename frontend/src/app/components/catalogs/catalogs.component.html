@@ -1,0 +1,106 @@
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Minacce</h5>
+        <form [formGroup]="threatForm" (ngSubmit)="createThreat()" class="row gy-2">
+          <div class="col-12">
+            <label class="form-label">Nome</label>
+            <input class="form-control" formControlName="nome" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Categoria</label>
+            <input class="form-control" formControlName="categoria" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Descrizione</label>
+            <textarea class="form-control" formControlName="descrizione"></textarea>
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-primary" type="submit" [disabled]="threatForm.invalid">Crea</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Vulnerabilità</h5>
+        <form [formGroup]="vulnerabilityForm" (ngSubmit)="createVulnerability()" class="row gy-2">
+          <div class="col-12">
+            <label class="form-label">Nome</label>
+            <input class="form-control" formControlName="nome" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Categoria</label>
+            <input class="form-control" formControlName="categoria" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Descrizione</label>
+            <textarea class="form-control" formControlName="descrizione"></textarea>
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-primary" type="submit" [disabled]="vulnerabilityForm.invalid">Crea</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Controlli</h5>
+        <form [formGroup]="controlForm" (ngSubmit)="createControl()" class="row gy-2">
+          <div class="col-12">
+            <label class="form-label">Codice</label>
+            <input class="form-control" formControlName="codice" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Standard</label>
+            <select class="form-select" formControlName="standard">
+              <option value="ISO27001">ISO 27001</option>
+              <option value="NIST CSF">NIST CSF</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Categoria</label>
+            <input class="form-control" formControlName="categoria" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Descrizione</label>
+            <textarea class="form-control" formControlName="descrizione"></textarea>
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-primary" type="submit" [disabled]="controlForm.invalid">Registra</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-12">
+    <div *ngIf="lastError" class="alert alert-danger">{{ lastError }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  </div>
+  <div class="col-md-4">
+    <h6>Minacce</h6>
+    <ul class="list-group">
+      <li *ngFor="let t of threats" class="list-group-item">{{ t.nome }} - {{ t.categoria || 'n/d' }}</li>
+    </ul>
+  </div>
+  <div class="col-md-4">
+    <h6>Vulnerabilità</h6>
+    <ul class="list-group">
+      <li *ngFor="let v of vulnerabilities" class="list-group-item">{{ v.nome }} - {{ v.categoria || 'n/d' }}</li>
+    </ul>
+  </div>
+  <div class="col-md-4">
+    <h6>Controlli</h6>
+    <ul class="list-group">
+      <li *ngFor="let c of controls" class="list-group-item">{{ c.codice }} ({{ c.standard }})</li>
+    </ul>
+  </div>
+</div>
