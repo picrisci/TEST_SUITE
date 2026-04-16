@@ -1,0 +1,73 @@
+<div class="card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="card-title mb-0">Dichiarazione di Applicabilità</h5>
+      <div class="w-25">
+        <select class="form-select" [ngModel]="selectedProjectId" (ngModelChange)="changeProject($event)">
+          <option *ngFor="let p of projects" [ngValue]="p.id">{{ p.nome }}</option>
+        </select>
+      </div>
+    </div>
+
+    <form [formGroup]="soaForm" (ngSubmit)="createSoAEntry()" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Progetto</label>
+        <select class="form-select" formControlName="project_id">
+          <option *ngFor="let p of projects" [value]="p.id">{{ p.nome }}</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Controllo</label>
+        <select class="form-select" formControlName="control_id">
+          <option *ngFor="let c of controls" [value]="c.id">{{ c.codice }}</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Applicabile</label>
+        <select class="form-select" formControlName="applicabile">
+          <option [ngValue]="true">Sì</option>
+          <option [ngValue]="false">No</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Motivazione inclusione</label>
+        <textarea class="form-control" formControlName="motivazione_inclusione"></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Motivazione esclusione</label>
+        <textarea class="form-control" formControlName="motivazione_esclusione"></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Stato implementazione</label>
+        <input class="form-control" formControlName="stato_implementazione" />
+      </div>
+      <div class="col-12 text-end">
+        <button class="btn btn-primary" type="submit" [disabled]="soaForm.invalid">Registra voce</button>
+      </div>
+    </form>
+
+    <div *ngIf="lastError" class="alert alert-danger mt-3">{{ lastError }}</div>
+    <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+
+    <div class="table-responsive mt-3">
+      <table class="table table-striped table-sm">
+        <thead>
+          <tr>
+            <th>Controllo</th>
+            <th>Applicabile</th>
+            <th>Motivazione</th>
+            <th>Stato</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of soaEntries">
+            <td>{{ s.control_id }}</td>
+            <td>{{ s.applicabile ? 'Sì' : 'No' }}</td>
+            <td>{{ s.motivazione_inclusione || s.motivazione_esclusione || '-' }}</td>
+            <td>{{ s.stato_implementazione || '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

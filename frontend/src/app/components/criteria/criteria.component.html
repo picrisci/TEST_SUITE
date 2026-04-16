@@ -1,0 +1,155 @@
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Criteri di rischio</h5>
+        <form [formGroup]="criteriaForm" (ngSubmit)="createCriteria()" class="row gy-2">
+          <div class="col-12">
+            <label class="form-label">Nome</label>
+            <input class="form-control" formControlName="nome" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Descrizione</label>
+            <textarea class="form-control" formControlName="descrizione"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Soglia rischio accettabile</label>
+            <input class="form-control" type="number" formControlName="soglia_rischio_accettabile" />
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-primary" type="submit" [disabled]="criteriaForm.invalid">Crea</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Valori di scala</h5>
+        <form [formGroup]="scaleForm" (ngSubmit)="createScaleValue()" class="row gy-2">
+          <div class="col-12">
+            <label class="form-label">Criterio</label>
+            <select class="form-select" formControlName="criteria_set_id" required>
+              <option *ngFor="let c of criteriaSets" [value]="c.id">{{ c.nome }}</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Tipo</label>
+            <select class="form-select" formControlName="tipo">
+              <option value="PROBABILITA">Probabilità</option>
+              <option value="IMPATTO">Impatto</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Valore numerico</label>
+            <input class="form-control" type="number" formControlName="valore_numerico" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Etichetta</label>
+            <input class="form-control" formControlName="etichetta" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Descrizione</label>
+            <textarea class="form-control" formControlName="descrizione"></textarea>
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-primary" type="submit" [disabled]="scaleForm.invalid">Aggiungi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Celle matrice</h5>
+        <form [formGroup]="matrixCellForm" (ngSubmit)="createMatrixCell()" class="row gy-2">
+          <div class="col-12">
+            <label class="form-label">Criterio</label>
+            <select class="form-select" formControlName="criteria_set_id" required>
+              <option *ngFor="let c of criteriaSets" [value]="c.id">{{ c.nome }}</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Probabilità</label>
+            <select class="form-select" formControlName="prob_value_id">
+              <option *ngFor="let s of scaleValues.filter(v => v.tipo === 'PROBABILITA')" [value]="s.id">{{ s.etichetta }}</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Impatto</label>
+            <select class="form-select" formControlName="imp_value_id">
+              <option *ngFor="let s of scaleValues.filter(v => v.tipo === 'IMPATTO')" [value]="s.id">{{ s.etichetta }}</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Livello rischio</label>
+            <select class="form-select" formControlName="livello_rischio">
+              <option>Basso</option>
+              <option>Medio</option>
+              <option>Alto</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Punteggio</label>
+            <input class="form-control" type="number" formControlName="punteggio" />
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-primary" type="submit" [disabled]="matrixCellForm.invalid">Salva</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-12">
+    <div *ngIf="lastError" class="alert alert-danger">{{ lastError }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  </div>
+  <div class="col-md-6">
+    <h6>Criteri</h6>
+    <ul class="list-group">
+      <li *ngFor="let c of criteriaSets" class="list-group-item d-flex justify-content-between">
+        <span>{{ c.nome }}</span>
+        <small class="text-muted">Soglia: {{ c.soglia_rischio_accettabile || 'n/d' }}</small>
+      </li>
+    </ul>
+  </div>
+  <div class="col-md-6">
+    <h6>Valori di scala</h6>
+    <ul class="list-group">
+      <li *ngFor="let s of scaleValues" class="list-group-item">
+        {{ s.tipo }} - {{ s.etichetta }} ({{ s.valore_numerico }}) in {{ s.criteria_set_id }}
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="mt-3">
+  <h6>Celle matrice</h6>
+  <div class="table-responsive">
+    <table class="table table-sm table-striped">
+      <thead>
+        <tr>
+          <th>Criterio</th>
+          <th>Probabilità</th>
+          <th>Impatto</th>
+          <th>Livello</th>
+          <th>Punteggio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cell of matrixCells">
+          <td>{{ cell.criteria_set_id }}</td>
+          <td>{{ scaleLabel(cell.prob_value_id) }}</td>
+          <td>{{ scaleLabel(cell.imp_value_id) }}</td>
+          <td>{{ cell.livello_rischio }}</td>
+          <td>{{ cell.punteggio }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

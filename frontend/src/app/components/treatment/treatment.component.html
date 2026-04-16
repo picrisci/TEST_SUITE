@@ -1,0 +1,102 @@
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Assegnazione controlli</h5>
+        <form [formGroup]="controlAssignmentForm" (ngSubmit)="assignControl()" class="row gy-2">
+          <div class="col-12">
+            <label class="form-label">Scenario di rischio</label>
+            <select class="form-select" formControlName="risk_scenario_id">
+              <option *ngFor="let r of riskScenarios" [value]="r.id">{{ scenarioLabel(r.id) }}</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Controllo</label>
+            <select class="form-select" formControlName="control_id">
+              <option *ngFor="let c of controls" [value]="c.id">{{ c.codice }}</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Stato implementazione</label>
+            <select class="form-select" formControlName="stato_implementazione">
+              <option value="pianificato">Pianificato</option>
+              <option value="in corso">In corso</option>
+              <option value="implementato">Implementato</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Efficacia attesa</label>
+            <input class="form-control" type="number" formControlName="efficacia_attesa" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Note</label>
+            <textarea class="form-control" formControlName="note"></textarea>
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-primary" type="submit" [disabled]="controlAssignmentForm.invalid">Associa controllo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Piano di trattamento</h5>
+        <form [formGroup]="treatmentForm" (ngSubmit)="createTreatmentPlan()" class="row gy-2">
+          <div class="col-12">
+            <label class="form-label">Scenario di rischio</label>
+            <select class="form-select" formControlName="risk_scenario_id">
+              <option *ngFor="let r of riskScenarios" [value]="r.id">{{ scenarioLabel(r.id) }}</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Strategia</label>
+            <select class="form-select" formControlName="strategia">
+              <option value="MITIGATE">Mitiga</option>
+              <option value="ACCEPT">Accetta</option>
+              <option value="TRANSFER">Trasferisci</option>
+              <option value="AVOID">Evita</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Responsabile</label>
+            <input class="form-control" formControlName="responsabile" />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Scadenza</label>
+            <input class="form-control" type="date" formControlName="scadenza" />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Stato</label>
+            <input class="form-control" formControlName="stato" />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Probabilità residua</label>
+            <select class="form-select" formControlName="prob_residua_id">
+              <option [ngValue]="null">n/d</option>
+              <option *ngFor="let s of scaleValues.filter(v => v.tipo === 'PROBABILITA')" [value]="s.id">{{ s.etichetta }}</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Impatto residuo</label>
+            <select class="form-select" formControlName="imp_residua_id">
+              <option [ngValue]="null">n/d</option>
+              <option *ngFor="let s of scaleValues.filter(v => v.tipo === 'IMPATTO')" [value]="s.id">{{ s.etichetta }}</option>
+            </select>
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-primary" type="submit" [disabled]="treatmentForm.invalid">Registra piano</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-12">
+    <div *ngIf="lastError" class="alert alert-danger">{{ lastError }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  </div>
+</div>
